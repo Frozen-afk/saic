@@ -90,23 +90,8 @@ Docker command, successfully assigning that new, open port to the recovered cont
 - Port Clash Handling Logic
 
 
-# Challenge 2: Docker Scripting & Log Analysis
 
-**Submitted by:** [Your Name/ID]
-
-## 1. Project Overview
-This project solves the challenge of monitoring Docker containers for errors and automatically fixing "Port Clashes."
-It includes a Python script (`solver.py`) that:
-1.  **Analyzes Logs:** Scans running containers for keywords like "CRITICAL" or "Error".
-2.  **Detects Port Clashes:** Identifies containers that stopped because their port was busy.
-3.  **Auto-Recovers:** Automatically finds a free port (e.g., 8081) and restarts the crashed service.
-
-## 2. Prerequisites
-* **OS:** Linux (Ubuntu recommended)
-* **Dependencies:** Docker installed and running.
-* **Language:** Python 3 (No external libraries required; uses standard `subprocess`, `re`, `socket`).
-
-## 3. How to Simulate the "Crash" (Setup)
+## 4. How to Simulate the "Crash" (Setup)
 To test the script, you must first create a "broken" environment. Run these commands in your terminal one by one:
 
 **Step A: Clean up any old containers (Optional but recommended)**
@@ -126,7 +111,7 @@ docker run -d --name mock-clash nginx /bin/sh -c "echo 'bind: address already in
 **Step D: WAIT 10 SECONDS**
 Important: Wait a few seconds to ensure the containers have initialized and generated logs before running the solver.
 
-## 4. How to Run the Solution
+## 5. How to Run the Solution
 Once the simulation is running, execute the Python script:
 ```bash
 python3 solver.py > sample_output.txt
@@ -134,7 +119,7 @@ python3 solver.py > sample_output.txt
 1.  This will run the logic and save the results into sample_output.txt.
 2.  If you want to see the output on the screen immediately, just run python3 solver.py.
 
-## 5. Verification (Proof it Worked)
+## 6. Verification (Proof it Worked)
 After the script finishes, verify the automatic recovery:
 1.   **Check the Log Report:** View the generated file to see the detection logs:
 ```bash
